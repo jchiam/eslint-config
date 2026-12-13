@@ -32,7 +32,7 @@ There is **no build**. `npm test` runs `node --test` (Node's built-in runner, no
 
 When adding or changing an opinionated rule, add a fixture. To confirm a fixture actually bites, mutate the rule in the config and check the test goes red.
 
-CI (`.github/workflows/ci.yml`) runs `npm test` on Node 26, the only supported version (`engines.node` is `>=26.0.0`). The suite's last test subsumes the old array-shape check.
+CI (`.github/workflows/ci.yml`) runs `npm test` on Node 24 and 26; Node 24 and newer is supported (`engines.node` is `>=24.0.0`). The suite's last test subsumes the old array-shape check.
 
 ## Releasing
 
