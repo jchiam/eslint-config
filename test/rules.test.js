@@ -147,6 +147,36 @@ const fixtures = [
     code: 'export const a  = 1;\n',
     fires: ['@stylistic/no-multi-spaces'],
   },
+  {
+    name: 'list-style flags spaces inside array brackets',
+    config: recommended, filename: 'a.ts',
+    code: 'export const a = [ 1, 2 ];\n',
+    fires: ['@stylistic/list-style'],
+  },
+  {
+    name: 'list-style requires spaces inside braces',
+    config: recommended, filename: 'a.ts',
+    code: 'export const o = {a: 1};\n',
+    fires: ['@stylistic/list-style'],
+  },
+  {
+    name: 'list-style flags an object broken over lines with two properties on one',
+    config: recommended, filename: 'a.ts',
+    code: 'export const o = {\n  a: 1, b: 2,\n  c: 3,\n};\n',
+    fires: ['@stylistic/list-style'],
+  },
+  {
+    name: 'list-style accepts one-line and one-per-line objects',
+    config: recommended, filename: 'a.ts',
+    code: 'export const o = { a: 1, b: 2 };\nexport const p = {\n  a: 1,\n  b: 2,\n};\n',
+    silent: ['@stylistic/list-style'],
+  },
+  {
+    name: 'list-style leaves call arguments and parameters alone',
+    config: recommended, filename: 'a.ts',
+    code: 'export function f(a: number,\n  b: number) { return a + b; }\nf(1,\n  2);\n',
+    silent: ['@stylistic/list-style'],
+  },
 
   // import namespace remap: import-x is re-registered under the `import`
   // namespace, so import/* rules must still be reachable. Canary for the
@@ -197,4 +227,18 @@ for (const { name, config, filename, code, fires = [], silent = [] } of fixtures
 test('entry points export non-empty config arrays', () => {
   assert.ok(Array.isArray(recommended) && recommended.length > 0);
   assert.ok(Array.isArray(react) && react.length > 0);
+});
+
+// @stylistic prints a console warning for each deprecated rule a config turns on,
+// in every consumer's lint run. Keep the config free of them.
+test('no deprecated @stylistic rules are configured', async () => {
+  const { default: stylistic } = await import('@stylistic/eslint-plugin');
+  const deprecated = [];
+  for (const config of [...recommended, ...react]) {
+    for (const ruleId of Object.keys(config.rules ?? {})) {
+      const name = ruleId.startsWith('@stylistic/') && ruleId.slice('@stylistic/'.length);
+      if (name && stylistic.rules[name]?.meta?.deprecated) deprecated.push(ruleId);
+    }
+  }
+  assert.deepEqual(deprecated, []);
 });

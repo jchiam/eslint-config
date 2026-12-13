@@ -78,7 +78,12 @@ Spread it on its own (`[...jchiamReact]`); there is no need to also spread the b
 - **ESLint 10 only.** ESLint 9 is no longer supported; the `eslint` peer range is now `^10.0.0`. Bump `eslint` to `^10` before upgrading.
 - **Node.js 24 or newer.** Node.js 20 and 22 are no longer supported (`engines.node` is `>=24.0.0`).
 - **`@eslint/js` 10** (bundled). `eslint:recommended` now also enables `no-unassigned-vars`, `no-useless-assignment` and `preserve-caught-error`, so existing code may get new errors.
-- **`@stylistic/eslint-plugin` 6** (bundled). Rule names and options used by this config are unchanged, but `@stylistic/indent` now also checks the indentation of multi-line property values. `@stylistic/no-multi-spaces` keeps its previous `Property` exception explicitly (v6 changed the default).
+- **`@stylistic/eslint-plugin` 6** (bundled). `@stylistic/indent` now also checks the indentation of multi-line property values. `@stylistic/no-multi-spaces` keeps its previous `Property` exception explicitly (v6 changed the default).
+- **`@stylistic/list-style` replaces `array-bracket-spacing`, `object-curly-spacing` and `object-property-newline`**, which v6 deprecated. Spacing is unchanged: none inside `[]`, one inside `{}` (objects, destructuring, imports and exports, TypeScript type literals). Two layouts are newly flagged, and both are auto-fixable with `--fix`:
+  - an array or object that breaks after its opening bracket must put each item on its own line (`[\n  1, 2,\n  3,\n]` is now an error);
+  - one that starts on the bracket's line must not break between items (`{ a: 1,\n  b: 2 }` is now an error).
+
+  If your own config overrides any of the three old rules, move that override to `@stylistic/list-style`. Call arguments, parameters and type parameters are not checked by it.
 
 ### v6 to v7
 
