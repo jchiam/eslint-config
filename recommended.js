@@ -103,7 +103,9 @@ export default [
       '@stylistic/lines-around-comment': ['error', { beforeBlockComment: true, allowBlockStart: true }],
       '@stylistic/lines-between-class-members': ['error', 'always', { exceptAfterSingleLine: true }],
       '@stylistic/newline-per-chained-call': ['error', { ignoreChainWithDepth: 2 }],
-      '@stylistic/no-multi-spaces': ['error', { ignoreEOLComments: true }],
+      // @stylistic v6 changed the default `exceptions` to {}; keep v5's Property exception
+      // (aligned object values are left to key-spacing).
+      '@stylistic/no-multi-spaces': ['error', { ignoreEOLComments: true, exceptions: { Property: true } }],
       '@stylistic/no-multiple-empty-lines': 'error',
       '@stylistic/no-tabs': 'error',
       '@stylistic/no-trailing-spaces': 'error',

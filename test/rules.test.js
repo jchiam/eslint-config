@@ -135,6 +135,18 @@ const fixtures = [
     code: 'const x = 1\nconsole.log(x)\n',
     fires: ['@stylistic/semi'],
   },
+  {
+    name: 'no-multi-spaces keeps the Property exception (stylistic v6 default is {})',
+    config: recommended, filename: 'a.ts',
+    code: 'export const o = {\n  a:  1,\n};\n',
+    silent: ['@stylistic/no-multi-spaces'],
+  },
+  {
+    name: 'no-multi-spaces still flags other runs of spaces',
+    config: recommended, filename: 'a.ts',
+    code: 'export const a  = 1;\n',
+    fires: ['@stylistic/no-multi-spaces'],
+  },
 
   // import namespace remap: import-x is re-registered under the `import`
   // namespace, so import/* rules must still be reachable. Canary for the
