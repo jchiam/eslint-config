@@ -6,7 +6,8 @@ My personal shareable ESLint config. Targets TypeScript projects, with an option
 
 ## Requirements
 
-- ESLint 9 or 10
+- Node.js 24 or newer
+- ESLint 10
 - `typescript-eslint` ^8
 - `eslint-plugin-import-x` ^4.16
 
@@ -71,6 +72,13 @@ Self-contained — includes everything in `recommended.js`, plus:
 Spread it on its own (`[...jchiamReact]`); there is no need to also spread the base config.
 
 ## Breaking Changes
+
+### v7 to v8
+
+- **ESLint 10 only.** ESLint 9 is no longer supported; the `eslint` peer range is now `^10.0.0`. Bump `eslint` to `^10` before upgrading.
+- **Node.js 24 or newer.** Node.js 20 and 22 are no longer supported (`engines.node` is `>=24.0.0`).
+- **`@eslint/js` 10** (bundled). `eslint:recommended` now also enables `no-unassigned-vars`, `no-useless-assignment` and `preserve-caught-error`, so existing code may get new errors.
+- **`@stylistic/eslint-plugin` 6** (bundled). Rule names and options used by this config are unchanged, but `@stylistic/indent` now also checks the indentation of multi-line property values. `@stylistic/no-multi-spaces` keeps its previous `Property` exception explicitly (v6 changed the default).
 
 ### v6 to v7
 
