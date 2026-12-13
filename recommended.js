@@ -86,7 +86,6 @@ export default [
       'prefer-template': 'error',
 
       // Formatting (via @stylistic/eslint-plugin)
-      '@stylistic/array-bracket-spacing': 'error',
       '@stylistic/arrow-parens': ['error', 'as-needed'],
       '@stylistic/arrow-spacing': 'error',
       '@stylistic/block-spacing': 'error',
@@ -100,6 +99,11 @@ export default [
       '@stylistic/indent': ['error', 2, { SwitchCase: 1 }],
       '@stylistic/key-spacing': 'error',
       '@stylistic/keyword-spacing': 'error',
+      // list-style replaces array-bracket-spacing, object-curly-spacing and object-property-newline
+      // (deprecated in @stylistic v6). Its defaults keep their spacing: none inside [], one inside {}.
+      // Lists that break after the opening bracket put one item per line; lists that don't, stay
+      // unbroken between items. () and <> (arguments, parameters, generics) were never checked here.
+      '@stylistic/list-style': ['error', { overrides: { '()': 'off', '<>': 'off' } }],
       '@stylistic/lines-around-comment': ['error', { beforeBlockComment: true, allowBlockStart: true }],
       '@stylistic/lines-between-class-members': ['error', 'always', { exceptAfterSingleLine: true }],
       '@stylistic/newline-per-chained-call': ['error', { ignoreChainWithDepth: 2 }],
@@ -111,8 +115,6 @@ export default [
       '@stylistic/no-trailing-spaces': 'error',
       '@stylistic/no-whitespace-before-property': 'error',
       '@stylistic/nonblock-statement-body-position': 'error',
-      '@stylistic/object-curly-spacing': ['error', 'always'],
-      '@stylistic/object-property-newline': ['error', { allowAllPropertiesOnSameLine: true }],
       '@stylistic/operator-linebreak': ['error', 'after'],
       '@stylistic/quote-props': ['error', 'consistent-as-needed'],
       '@stylistic/quotes': ['error', 'single'],
